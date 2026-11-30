@@ -1,0 +1,221 @@
+﻿<Page x:Class="Polyclinic.AddEditPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:local="clr-namespace:Polyclinic"
+      mc:Ignorable="d"
+      d:DesignHeight="750"
+      d:DesignWidth="1100"
+      Title="Добавление и редактирование пациента"
+      FontFamily="Tahoma"
+      Background="#F8F5FA">
+
+    <Page.Resources>
+
+        <!-- Стиль текстовых полей -->
+        <Style TargetType="TextBox">
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Padding" Value="8,5"/>
+            <Setter Property="BorderBrush" Value="#D5C2DF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,5,0,12"/>
+        </Style>
+
+        <!-- Стиль подписей -->
+        <Style TargetType="TextBlock" x:Key="FieldLabel">
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#594268"/>
+        </Style>
+
+        <!-- Стиль кнопок -->
+        <Style x:Key="PurpleButton" TargetType="Button">
+            <Setter Property="Background" Value="#9673A8"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="15,9"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="3"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#79558F"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#634276"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Стиль DatePicker -->
+        <Style TargetType="DatePicker">
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Margin" Value="0,5,0,12"/>
+        </Style>
+
+        <!-- Стиль ComboBox -->
+        <Style TargetType="ComboBox">
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Margin" Value="0,5,0,12"/>
+            <Setter Property="Padding" Value="5"/>
+        </Style>
+
+    </Page.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+
+        <Grid Margin="25">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- ЗАГОЛОВОК -->
+            <Border Grid.Row="0" Background="#ECD0EC" CornerRadius="12" Padding="18" Margin="0,0,0,20">
+
+                <StackPanel>
+                    <TextBlock Text="Данные пациента" FontSize="27" FontWeight="Bold" Foreground="#594268" HorizontalAlignment="Center"/>
+
+                    <TextBlock Text="Заполните информацию о пациенте" FontSize="14" Foreground="#806B88" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                </StackPanel>
+
+            </Border>
+
+            <!-- ОСНОВНАЯ ФОРМА -->
+            <Border Grid.Row="1" Background="White" BorderBrush="#E5D8EA" BorderThickness="1" CornerRadius="12" Padding="25">
+
+                <Grid>
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="230"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- ЛИЧНЫЕ ДАННЫЕ -->
+                    <StackPanel Grid.Column="0" Margin="10">
+
+                        <TextBlock Text="Личная информация" FontSize="19" FontWeight="Bold" Foreground="#9673A8" Margin="0,0,0,15"/>
+
+                        <TextBlock Text="Фамилия" Style="{StaticResource FieldLabel}"/>
+
+                        <TextBox Text="{Binding PatientsFirstName}"/>
+
+                        <TextBlock Text="Имя" Style="{StaticResource FieldLabel}"/>
+
+                        <TextBox Text="{Binding PatientsLastName}"/>
+
+                        <TextBlock Text="Отчество" Style="{StaticResource FieldLabel}"/>
+
+                        <TextBox Text="{Binding PatientsPatronymic}"/>
+
+                        <TextBlock Text="Дата рождения" Style="{StaticResource FieldLabel}"/>
+
+                        <DatePicker x:Name="DPPatients"/>
+
+                        <TextBlock Text="Пол" Style="{StaticResource FieldLabel}"/>
+
+                        <ComboBox Name="CBGender" Text="{Binding PatientsGender}"/>
+
+                    </StackPanel>
+
+                    <!-- ДОКУМЕНТЫ И АДРЕС -->
+                    <StackPanel Grid.Column="1" Margin="10">
+
+                        <TextBlock Text="Документы и адрес" FontSize="19" FontWeight="Bold" Foreground="#9673A8" Margin="0,0,0,15"/>
+
+                        <TextBlock Text="Паспортные данные" Style="{StaticResource FieldLabel}"/>
+
+                        <TextBox Text="{Binding PatientsPassport}"/>
+
+                        <TextBlock Text="СНИЛС" Style="{StaticResource FieldLabel}"/>
+
+                        <TextBox Text="{Binding PatientsSNILS}"/>
+
+                        <TextBlock Text="Медицинский полис" Style="{StaticResource FieldLabel}"/>
+
+                        <TextBox Text="{Binding PatientsMedicalInsurance}"/>
+
+                        <TextBlock Text="Город" Style="{StaticResource FieldLabel}"/>
+
+                        <TextBox Text="{Binding Addresses.AddressesCity}"/>
+
+                        <TextBlock Text="Улица" Style="{StaticResource FieldLabel}"/>
+
+                        <TextBox Text="{Binding Addresses.AddressesStreet}"/>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                                <TextBlock Text="Дом" Style="{StaticResource FieldLabel}"/>
+
+                                <TextBox Text="{Binding Addresses.AddressesHouse}"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                <TextBlock Text="Квартира" Style="{StaticResource FieldLabel}"/>
+
+                                <TextBox Text="{Binding Addresses.AddressesApartment}"/>
+                            </StackPanel>
+                        </Grid>
+
+                    </StackPanel>
+
+                    <!-- ФОТОГРАФИЯ -->
+                    <StackPanel Grid.Column="2" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="10">
+
+                        <TextBlock Text="Фотография" FontSize="19" FontWeight="Bold" Foreground="#9673A8" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+                        <Border Width="180" Height="210" Background="#F0E5F3" BorderBrush="#D5C2DF" BorderThickness="2" CornerRadius="12" ClipToBounds="True">
+
+                            <Image x:Name="PatientsImage" Stretch="Uniform" Margin="5">
+
+                                <Image.Source>
+                                    <Binding Path="PatientsPhotoPathFormat"/>
+                                </Image.Source>
+
+                            </Image>
+
+                        </Border>
+
+                        <Button Content="Изменить фото" Name="ChangePictureBtn" Click="ChangePictureBtn_Click" Style="{StaticResource PurpleButton}" Width="180" Margin="0,15,0,0"/>
+
+                    </StackPanel>
+
+                </Grid>
+
+            </Border>
+
+            <!-- СОХРАНЕНИЕ -->
+            <Border Grid.Row="2" Background="#ECD0EC" CornerRadius="12" Padding="12" Margin="0,20,0,0">
+
+                <Button Content="Сохранить" Name="SaveBtn" Click="SaveBtn_Click" Style="{StaticResource PurpleButton}" Width="200" Height="45" HorizontalAlignment="Center"/>
+
+            </Border>
+
+        </Grid>
+    </ScrollViewer>
+
+</Page>

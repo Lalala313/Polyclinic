@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="1bfd440946d34f8f8c7c3911abce81a6" Name="Diagram1" ZoomLevel="61">
+        <EntityTypeShape EntityType="PolyclinicModel.Addresses" Width="1.5" PointX="0.75" PointY="6.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="PolyclinicModel.Appointments" Width="1.5" PointX="5.25" PointY="4.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="PolyclinicModel.Departments" Width="1.5" PointX="5.25" PointY="7.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="PolyclinicModel.Diagnoses" Width="1.5" PointX="5.25" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="PolyclinicModel.Doctors" Width="1.5" PointX="3" PointY="4" IsExpanded="true" />
+        <EntityTypeShape EntityType="PolyclinicModel.MedicalHistory" Width="1.5" PointX="7.5" PointY="4.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="PolyclinicModel.Patients" Width="1.5" PointX="3" PointY="8.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="PolyclinicModel.sysdiagrams" Width="1.5" PointX="7.75" PointY="8.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="PolyclinicModel.Users" Width="1.5" PointX="9.75" PointY="2.375" IsExpanded="true" />
+        <AssociationConnector Association="PolyclinicModel.FK_Doctors_Addresses" ManuallyRouted="false" />
+        <AssociationConnector Association="PolyclinicModel.FK_Patients_Addresses" ManuallyRouted="false" />
+        <AssociationConnector Association="PolyclinicModel.FK_Appointments_Doctors" ManuallyRouted="false" />
+        <AssociationConnector Association="PolyclinicModel.FK_Appointments_Patients" ManuallyRouted="false" />
+        <AssociationConnector Association="PolyclinicModel.FK_MedicalHistory_Appointments" ManuallyRouted="false" />
+        <AssociationConnector Association="PolyclinicModel.FK_Departments_Doctors" ManuallyRouted="false" />
+        <AssociationConnector Association="PolyclinicModel.FK_MedicalHistory_Diagnoses" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

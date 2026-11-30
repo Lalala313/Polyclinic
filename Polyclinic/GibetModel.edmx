@@ -1,0 +1,608 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище PolyclinicModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Addresses">
+          <Key>
+            <PropertyRef Name="AddressesID" />
+          </Key>
+          <Property Name="AddressesID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="AddressesCity" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="AddressesStreet" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="AddressesHouse" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="AddressesApartment" Type="nvarchar" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="Appointments">
+          <Key>
+            <PropertyRef Name="AppointmentsID" />
+          </Key>
+          <Property Name="AppointmentsID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="AppointmentsPatientID" Type="int" Nullable="false" />
+          <Property Name="AppointmentsDoctorID" Type="int" Nullable="false" />
+          <Property Name="AppointmentsDateTime" Type="datetime2" Precision="0" Nullable="false" />
+          <Property Name="AppointmentsStatus" Type="nvarchar" MaxLength="20" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Departments">
+          <Key>
+            <PropertyRef Name="DepartmentsID" />
+          </Key>
+          <Property Name="DepartmentsID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DepartmentsName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="DepartmentsFloor" Type="int" />
+          <Property Name="DepartmentsOfficeNumber" Type="int" Nullable="false" />
+          <Property Name="DepartmentsHeadDoctorID" Type="int" />
+        </EntityType>
+        <EntityType Name="Diagnoses">
+          <Key>
+            <PropertyRef Name="DiagnosesID" />
+          </Key>
+          <Property Name="DiagnosesID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DiagnosesName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="DiagnosesSigns" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="DiagnosesTreatmentPeriod" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="DiagnosesAppointment" Type="nvarchar(max)" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Doctors">
+          <Key>
+            <PropertyRef Name="DoctorsID" />
+          </Key>
+          <Property Name="DoctorsID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DoctorsLastName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="DoctorsFirstName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="DoctorsPatronymic" Type="nvarchar" MaxLength="50" />
+          <Property Name="DoctorsBirthDate" Type="date" Nullable="false" />
+          <Property Name="DoctorsJobTitle" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="DoctorsDateJob" Type="date" Nullable="false" />
+          <Property Name="DoctorsScientificTitle" Type="nvarchar" MaxLength="50" />
+          <Property Name="DoctorsAddressID" Type="int" Nullable="false" />
+          <Property Name="DoctorsDepartmentID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="MedicalHistory">
+          <Key>
+            <PropertyRef Name="MedicalHistoryID" />
+          </Key>
+          <Property Name="MedicalHistoryID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MedicalHistoryDiagnosesID" Type="int" Nullable="false" />
+          <Property Name="MedicalHistoryTreatment" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="MedicalHistoryTypeOfTreatment" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="MedicalHistoryAppointmentID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Patients">
+          <Key>
+            <PropertyRef Name="PatientsID" />
+          </Key>
+          <Property Name="PatientsID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PatientsLastName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="PatientsFirstName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="PatientsPatronymic" Type="nvarchar" MaxLength="50" />
+          <Property Name="PatientsAddressID" Type="int" Nullable="false" />
+          <Property Name="PatientsBirthDate" Type="date" Nullable="false" />
+          <Property Name="PatientsGender" Type="nvarchar" MaxLength="7" Nullable="false" />
+          <Property Name="PatientsPassport" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="PatientsSNILS" Type="nvarchar" MaxLength="11" Nullable="false" />
+          <Property Name="PatientsMedicalInsurance" Type="nvarchar" MaxLength="16" Nullable="false" />
+          <Property Name="PatientsPhotoPath" Type="nvarchar" MaxLength="260" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <EntityType Name="Users">
+          <Key>
+            <PropertyRef Name="UsersID" />
+          </Key>
+          <Property Name="UsersID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UsersLogin" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="UsersPassword" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_Appointments_Doctors">
+          <End Role="Doctors" Type="Self.Doctors" Multiplicity="1" />
+          <End Role="Appointments" Type="Self.Appointments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Doctors">
+              <PropertyRef Name="DoctorsID" />
+            </Principal>
+            <Dependent Role="Appointments">
+              <PropertyRef Name="AppointmentsDoctorID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Appointments_Patients">
+          <End Role="Patients" Type="Self.Patients" Multiplicity="1" />
+          <End Role="Appointments" Type="Self.Appointments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Patients">
+              <PropertyRef Name="PatientsID" />
+            </Principal>
+            <Dependent Role="Appointments">
+              <PropertyRef Name="AppointmentsPatientID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Departments_Doctors">
+          <End Role="Doctors" Type="Self.Doctors" Multiplicity="0..1" />
+          <End Role="Departments" Type="Self.Departments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Doctors">
+              <PropertyRef Name="DoctorsID" />
+            </Principal>
+            <Dependent Role="Departments">
+              <PropertyRef Name="DepartmentsHeadDoctorID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Doctors_Addresses">
+          <End Role="Addresses" Type="Self.Addresses" Multiplicity="1" />
+          <End Role="Doctors" Type="Self.Doctors" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Addresses">
+              <PropertyRef Name="AddressesID" />
+            </Principal>
+            <Dependent Role="Doctors">
+              <PropertyRef Name="DoctorsAddressID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MedicalHistory_Appointments">
+          <End Role="Appointments" Type="Self.Appointments" Multiplicity="1" />
+          <End Role="MedicalHistory" Type="Self.MedicalHistory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Appointments">
+              <PropertyRef Name="AppointmentsID" />
+            </Principal>
+            <Dependent Role="MedicalHistory">
+              <PropertyRef Name="MedicalHistoryAppointmentID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MedicalHistory_Diagnoses">
+          <End Role="Diagnoses" Type="Self.Diagnoses" Multiplicity="1" />
+          <End Role="MedicalHistory" Type="Self.MedicalHistory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Diagnoses">
+              <PropertyRef Name="DiagnosesID" />
+            </Principal>
+            <Dependent Role="MedicalHistory">
+              <PropertyRef Name="MedicalHistoryDiagnosesID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Patients_Addresses">
+          <End Role="Addresses" Type="Self.Addresses" Multiplicity="1" />
+          <End Role="Patients" Type="Self.Patients" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Addresses">
+              <PropertyRef Name="AddressesID" />
+            </Principal>
+            <Dependent Role="Patients">
+              <PropertyRef Name="PatientsAddressID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище PolyclinicModelContainer">
+          <EntitySet Name="Addresses" EntityType="Self.Addresses" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Appointments" EntityType="Self.Appointments" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Departments" EntityType="Self.Departments" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Diagnoses" EntityType="Self.Diagnoses" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Doctors" EntityType="Self.Doctors" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MedicalHistory" EntityType="Self.MedicalHistory" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Patients" EntityType="Self.Patients" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Users" EntityType="Self.Users" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Appointments_Doctors" Association="Self.FK_Appointments_Doctors">
+            <End Role="Doctors" EntitySet="Doctors" />
+            <End Role="Appointments" EntitySet="Appointments" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Appointments_Patients" Association="Self.FK_Appointments_Patients">
+            <End Role="Patients" EntitySet="Patients" />
+            <End Role="Appointments" EntitySet="Appointments" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Departments_Doctors" Association="Self.FK_Departments_Doctors">
+            <End Role="Doctors" EntitySet="Doctors" />
+            <End Role="Departments" EntitySet="Departments" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Doctors_Addresses" Association="Self.FK_Doctors_Addresses">
+            <End Role="Addresses" EntitySet="Addresses" />
+            <End Role="Doctors" EntitySet="Doctors" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MedicalHistory_Appointments" Association="Self.FK_MedicalHistory_Appointments">
+            <End Role="Appointments" EntitySet="Appointments" />
+            <End Role="MedicalHistory" EntitySet="MedicalHistory" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MedicalHistory_Diagnoses" Association="Self.FK_MedicalHistory_Diagnoses">
+            <End Role="Diagnoses" EntitySet="Diagnoses" />
+            <End Role="MedicalHistory" EntitySet="MedicalHistory" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Patients_Addresses" Association="Self.FK_Patients_Addresses">
+            <End Role="Addresses" EntitySet="Addresses" />
+            <End Role="Patients" EntitySet="Patients" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="PolyclinicModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Addresses">
+          <Key>
+            <PropertyRef Name="AddressesID" />
+          </Key>
+          <Property Name="AddressesID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AddressesCity" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="AddressesStreet" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="AddressesHouse" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="AddressesApartment" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Doctors" Relationship="Self.FK_Doctors_Addresses" FromRole="Addresses" ToRole="Doctors" />
+          <NavigationProperty Name="Patients" Relationship="Self.FK_Patients_Addresses" FromRole="Addresses" ToRole="Patients" />
+        </EntityType>
+        <EntityType Name="Appointments">
+          <Key>
+            <PropertyRef Name="AppointmentsID" />
+          </Key>
+          <Property Name="AppointmentsID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AppointmentsPatientID" Type="Int32" Nullable="false" />
+          <Property Name="AppointmentsDoctorID" Type="Int32" Nullable="false" />
+          <Property Name="AppointmentsDateTime" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="AppointmentsStatus" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Doctors" Relationship="Self.FK_Appointments_Doctors" FromRole="Appointments" ToRole="Doctors" />
+          <NavigationProperty Name="Patients" Relationship="Self.FK_Appointments_Patients" FromRole="Appointments" ToRole="Patients" />
+          <NavigationProperty Name="MedicalHistory" Relationship="Self.FK_MedicalHistory_Appointments" FromRole="Appointments" ToRole="MedicalHistory" />
+        </EntityType>
+        <EntityType Name="Departments">
+          <Key>
+            <PropertyRef Name="DepartmentsID" />
+          </Key>
+          <Property Name="DepartmentsID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DepartmentsName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DepartmentsFloor" Type="Int32" />
+          <Property Name="DepartmentsOfficeNumber" Type="Int32" Nullable="false" />
+          <Property Name="DepartmentsHeadDoctorID" Type="Int32" />
+          <NavigationProperty Name="Doctors" Relationship="Self.FK_Departments_Doctors" FromRole="Departments" ToRole="Doctors" />
+        </EntityType>
+        <EntityType Name="Diagnoses">
+          <Key>
+            <PropertyRef Name="DiagnosesID" />
+          </Key>
+          <Property Name="DiagnosesID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DiagnosesName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DiagnosesSigns" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DiagnosesTreatmentPeriod" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DiagnosesAppointment" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="MedicalHistory" Relationship="Self.FK_MedicalHistory_Diagnoses" FromRole="Diagnoses" ToRole="MedicalHistory" />
+        </EntityType>
+        <EntityType Name="Doctors">
+          <Key>
+            <PropertyRef Name="DoctorsID" />
+          </Key>
+          <Property Name="DoctorsID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DoctorsLastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DoctorsFirstName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DoctorsPatronymic" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DoctorsBirthDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="DoctorsJobTitle" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DoctorsDateJob" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="DoctorsScientificTitle" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DoctorsAddressID" Type="Int32" Nullable="false" />
+          <Property Name="DoctorsDepartmentID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Addresses" Relationship="Self.FK_Doctors_Addresses" FromRole="Doctors" ToRole="Addresses" />
+          <NavigationProperty Name="Appointments" Relationship="Self.FK_Appointments_Doctors" FromRole="Doctors" ToRole="Appointments" />
+          <NavigationProperty Name="Departments" Relationship="Self.FK_Departments_Doctors" FromRole="Doctors" ToRole="Departments" />
+        </EntityType>
+        <EntityType Name="MedicalHistory">
+          <Key>
+            <PropertyRef Name="MedicalHistoryID" />
+          </Key>
+          <Property Name="MedicalHistoryID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MedicalHistoryDiagnosesID" Type="Int32" Nullable="false" />
+          <Property Name="MedicalHistoryTreatment" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="MedicalHistoryTypeOfTreatment" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="MedicalHistoryAppointmentID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Appointments" Relationship="Self.FK_MedicalHistory_Appointments" FromRole="MedicalHistory" ToRole="Appointments" />
+          <NavigationProperty Name="Diagnoses" Relationship="Self.FK_MedicalHistory_Diagnoses" FromRole="MedicalHistory" ToRole="Diagnoses" />
+        </EntityType>
+        <EntityType Name="Patients">
+          <Key>
+            <PropertyRef Name="PatientsID" />
+          </Key>
+          <Property Name="PatientsID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PatientsLastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="PatientsFirstName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="PatientsPatronymic" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PatientsAddressID" Type="Int32" Nullable="false" />
+          <Property Name="PatientsBirthDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="PatientsGender" Type="String" MaxLength="7" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="PatientsPassport" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="PatientsSNILS" Type="String" MaxLength="11" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="PatientsMedicalInsurance" Type="String" MaxLength="16" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="PatientsPhotoPath" Type="String" MaxLength="260" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Addresses" Relationship="Self.FK_Patients_Addresses" FromRole="Patients" ToRole="Addresses" />
+          <NavigationProperty Name="Appointments" Relationship="Self.FK_Appointments_Patients" FromRole="Patients" ToRole="Appointments" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="Users">
+          <Key>
+            <PropertyRef Name="UsersID" />
+          </Key>
+          <Property Name="UsersID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UsersLogin" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="UsersPassword" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_Doctors_Addresses">
+          <End Role="Addresses" Type="Self.Addresses" Multiplicity="1" />
+          <End Role="Doctors" Type="Self.Doctors" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Addresses">
+              <PropertyRef Name="AddressesID" />
+            </Principal>
+            <Dependent Role="Doctors">
+              <PropertyRef Name="DoctorsAddressID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Patients_Addresses">
+          <End Role="Addresses" Type="Self.Addresses" Multiplicity="1" />
+          <End Role="Patients" Type="Self.Patients" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Addresses">
+              <PropertyRef Name="AddressesID" />
+            </Principal>
+            <Dependent Role="Patients">
+              <PropertyRef Name="PatientsAddressID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Appointments_Doctors">
+          <End Role="Doctors" Type="Self.Doctors" Multiplicity="1" />
+          <End Role="Appointments" Type="Self.Appointments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Doctors">
+              <PropertyRef Name="DoctorsID" />
+            </Principal>
+            <Dependent Role="Appointments">
+              <PropertyRef Name="AppointmentsDoctorID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Appointments_Patients">
+          <End Role="Patients" Type="Self.Patients" Multiplicity="1" />
+          <End Role="Appointments" Type="Self.Appointments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Patients">
+              <PropertyRef Name="PatientsID" />
+            </Principal>
+            <Dependent Role="Appointments">
+              <PropertyRef Name="AppointmentsPatientID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MedicalHistory_Appointments">
+          <End Role="Appointments" Type="Self.Appointments" Multiplicity="1" />
+          <End Role="MedicalHistory" Type="Self.MedicalHistory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Appointments">
+              <PropertyRef Name="AppointmentsID" />
+            </Principal>
+            <Dependent Role="MedicalHistory">
+              <PropertyRef Name="MedicalHistoryAppointmentID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Departments_Doctors">
+          <End Role="Doctors" Type="Self.Doctors" Multiplicity="0..1" />
+          <End Role="Departments" Type="Self.Departments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Doctors">
+              <PropertyRef Name="DoctorsID" />
+            </Principal>
+            <Dependent Role="Departments">
+              <PropertyRef Name="DepartmentsHeadDoctorID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MedicalHistory_Diagnoses">
+          <End Role="Diagnoses" Type="Self.Diagnoses" Multiplicity="1" />
+          <End Role="MedicalHistory" Type="Self.MedicalHistory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Diagnoses">
+              <PropertyRef Name="DiagnosesID" />
+            </Principal>
+            <Dependent Role="MedicalHistory">
+              <PropertyRef Name="MedicalHistoryDiagnosesID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="PolyclinicEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Addresses" EntityType="Self.Addresses" />
+          <EntitySet Name="Appointments" EntityType="Self.Appointments" />
+          <EntitySet Name="Departments" EntityType="Self.Departments" />
+          <EntitySet Name="Diagnoses" EntityType="Self.Diagnoses" />
+          <EntitySet Name="Doctors" EntityType="Self.Doctors" />
+          <EntitySet Name="MedicalHistory" EntityType="Self.MedicalHistory" />
+          <EntitySet Name="Patients" EntityType="Self.Patients" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+          <EntitySet Name="Users" EntityType="Self.Users" />
+          <AssociationSet Name="FK_Doctors_Addresses" Association="Self.FK_Doctors_Addresses">
+            <End Role="Addresses" EntitySet="Addresses" />
+            <End Role="Doctors" EntitySet="Doctors" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Patients_Addresses" Association="Self.FK_Patients_Addresses">
+            <End Role="Addresses" EntitySet="Addresses" />
+            <End Role="Patients" EntitySet="Patients" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Appointments_Doctors" Association="Self.FK_Appointments_Doctors">
+            <End Role="Doctors" EntitySet="Doctors" />
+            <End Role="Appointments" EntitySet="Appointments" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Appointments_Patients" Association="Self.FK_Appointments_Patients">
+            <End Role="Patients" EntitySet="Patients" />
+            <End Role="Appointments" EntitySet="Appointments" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MedicalHistory_Appointments" Association="Self.FK_MedicalHistory_Appointments">
+            <End Role="Appointments" EntitySet="Appointments" />
+            <End Role="MedicalHistory" EntitySet="MedicalHistory" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Departments_Doctors" Association="Self.FK_Departments_Doctors">
+            <End Role="Doctors" EntitySet="Doctors" />
+            <End Role="Departments" EntitySet="Departments" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MedicalHistory_Diagnoses" Association="Self.FK_MedicalHistory_Diagnoses">
+            <End Role="Diagnoses" EntitySet="Diagnoses" />
+            <End Role="MedicalHistory" EntitySet="MedicalHistory" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище PolyclinicModelContainer" CdmEntityContainer="PolyclinicEntities">
+          <EntitySetMapping Name="Addresses">
+            <EntityTypeMapping TypeName="PolyclinicModel.Addresses">
+              <MappingFragment StoreEntitySet="Addresses">
+                <ScalarProperty Name="AddressesID" ColumnName="AddressesID" />
+                <ScalarProperty Name="AddressesCity" ColumnName="AddressesCity" />
+                <ScalarProperty Name="AddressesStreet" ColumnName="AddressesStreet" />
+                <ScalarProperty Name="AddressesHouse" ColumnName="AddressesHouse" />
+                <ScalarProperty Name="AddressesApartment" ColumnName="AddressesApartment" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Appointments">
+            <EntityTypeMapping TypeName="PolyclinicModel.Appointments">
+              <MappingFragment StoreEntitySet="Appointments">
+                <ScalarProperty Name="AppointmentsID" ColumnName="AppointmentsID" />
+                <ScalarProperty Name="AppointmentsPatientID" ColumnName="AppointmentsPatientID" />
+                <ScalarProperty Name="AppointmentsDoctorID" ColumnName="AppointmentsDoctorID" />
+                <ScalarProperty Name="AppointmentsDateTime" ColumnName="AppointmentsDateTime" />
+                <ScalarProperty Name="AppointmentsStatus" ColumnName="AppointmentsStatus" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Departments">
+            <EntityTypeMapping TypeName="PolyclinicModel.Departments">
+              <MappingFragment StoreEntitySet="Departments">
+                <ScalarProperty Name="DepartmentsID" ColumnName="DepartmentsID" />
+                <ScalarProperty Name="DepartmentsName" ColumnName="DepartmentsName" />
+                <ScalarProperty Name="DepartmentsFloor" ColumnName="DepartmentsFloor" />
+                <ScalarProperty Name="DepartmentsOfficeNumber" ColumnName="DepartmentsOfficeNumber" />
+                <ScalarProperty Name="DepartmentsHeadDoctorID" ColumnName="DepartmentsHeadDoctorID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Diagnoses">
+            <EntityTypeMapping TypeName="PolyclinicModel.Diagnoses">
+              <MappingFragment StoreEntitySet="Diagnoses">
+                <ScalarProperty Name="DiagnosesID" ColumnName="DiagnosesID" />
+                <ScalarProperty Name="DiagnosesName" ColumnName="DiagnosesName" />
+                <ScalarProperty Name="DiagnosesSigns" ColumnName="DiagnosesSigns" />
+                <ScalarProperty Name="DiagnosesTreatmentPeriod" ColumnName="DiagnosesTreatmentPeriod" />
+                <ScalarProperty Name="DiagnosesAppointment" ColumnName="DiagnosesAppointment" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Doctors">
+            <EntityTypeMapping TypeName="PolyclinicModel.Doctors">
+              <MappingFragment StoreEntitySet="Doctors">
+                <ScalarProperty Name="DoctorsID" ColumnName="DoctorsID" />
+                <ScalarProperty Name="DoctorsLastName" ColumnName="DoctorsLastName" />
+                <ScalarProperty Name="DoctorsFirstName" ColumnName="DoctorsFirstName" />
+                <ScalarProperty Name="DoctorsPatronymic" ColumnName="DoctorsPatronymic" />
+                <ScalarProperty Name="DoctorsBirthDate" ColumnName="DoctorsBirthDate" />
+                <ScalarProperty Name="DoctorsJobTitle" ColumnName="DoctorsJobTitle" />
+                <ScalarProperty Name="DoctorsDateJob" ColumnName="DoctorsDateJob" />
+                <ScalarProperty Name="DoctorsScientificTitle" ColumnName="DoctorsScientificTitle" />
+                <ScalarProperty Name="DoctorsAddressID" ColumnName="DoctorsAddressID" />
+                <ScalarProperty Name="DoctorsDepartmentID" ColumnName="DoctorsDepartmentID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MedicalHistory">
+            <EntityTypeMapping TypeName="PolyclinicModel.MedicalHistory">
+              <MappingFragment StoreEntitySet="MedicalHistory">
+                <ScalarProperty Name="MedicalHistoryID" ColumnName="MedicalHistoryID" />
+                <ScalarProperty Name="MedicalHistoryDiagnosesID" ColumnName="MedicalHistoryDiagnosesID" />
+                <ScalarProperty Name="MedicalHistoryTreatment" ColumnName="MedicalHistoryTreatment" />
+                <ScalarProperty Name="MedicalHistoryTypeOfTreatment" ColumnName="MedicalHistoryTypeOfTreatment" />
+                <ScalarProperty Name="MedicalHistoryAppointmentID" ColumnName="MedicalHistoryAppointmentID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Patients">
+            <EntityTypeMapping TypeName="PolyclinicModel.Patients">
+              <MappingFragment StoreEntitySet="Patients">
+                <ScalarProperty Name="PatientsID" ColumnName="PatientsID" />
+                <ScalarProperty Name="PatientsLastName" ColumnName="PatientsLastName" />
+                <ScalarProperty Name="PatientsFirstName" ColumnName="PatientsFirstName" />
+                <ScalarProperty Name="PatientsPatronymic" ColumnName="PatientsPatronymic" />
+                <ScalarProperty Name="PatientsAddressID" ColumnName="PatientsAddressID" />
+                <ScalarProperty Name="PatientsBirthDate" ColumnName="PatientsBirthDate" />
+                <ScalarProperty Name="PatientsGender" ColumnName="PatientsGender" />
+                <ScalarProperty Name="PatientsPassport" ColumnName="PatientsPassport" />
+                <ScalarProperty Name="PatientsSNILS" ColumnName="PatientsSNILS" />
+                <ScalarProperty Name="PatientsMedicalInsurance" ColumnName="PatientsMedicalInsurance" />
+                <ScalarProperty Name="PatientsPhotoPath" ColumnName="PatientsPhotoPath" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="PolyclinicModel.sysdiagrams">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Users">
+            <EntityTypeMapping TypeName="PolyclinicModel.Users">
+              <MappingFragment StoreEntitySet="Users">
+                <ScalarProperty Name="UsersID" ColumnName="UsersID" />
+                <ScalarProperty Name="UsersLogin" ColumnName="UsersLogin" />
+                <ScalarProperty Name="UsersPassword" ColumnName="UsersPassword" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
