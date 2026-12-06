@@ -23,9 +23,7 @@
 
                     <TextBlock Text="Врач" FontSize="16" Margin="0,0,0,7"/>
 
-                    <TextBox x:Name="TBDoctorSearch" Height="38" Margin="0,0,0,8" ToolTip="Введите ФИО или специализацию врача" TextChanged="TBDoctorSearch_TextChanged"/>
-
-                    <ComboBox x:Name="DoctorsCB" Height="38" SelectedValuePath="DoctorsID" Margin="0,0,0,5">
+                    <ComboBox x:Name="DoctorsCB" Height="38" IsEditable="True" TextSearch.TextPath="DoctorsFullName" IsTextSearchEnabled="False" StaysOpenOnEdit="True" SelectedValuePath="DoctorsID" Margin="0,0,0,5" PreviewTextInput="DoctorsCB_PreviewTextInput" KeyUp="DoctorsCB_KeyUp">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
                                 <StackPanel>
@@ -34,6 +32,7 @@
                                 </StackPanel>
                             </DataTemplate>
                         </ComboBox.ItemTemplate>
+
                     </ComboBox>
 
                     <TextBlock Text="Дата приёма" FontSize="16" Margin="0,13,0,7"/>

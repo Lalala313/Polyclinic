@@ -226,13 +226,29 @@ namespace Polyclinic
             UpdateAvailableTimes();
         }
 
-        private void TBDoctorSearch_TextChanged(object sender, TextChangedEventArgs e)
+        private void DoctorsCB_PreviewTextInput(object sender, System.Windows.Input.TextCompositionEventArgs e)
         {
-            string search = TBDoctorSearch.Text.ToLower().Trim();
+            DoctorsCB.IsDropDownOpen = true;
+        }
 
-            var filteredDoctors = allDoctors.Where(d => d.DoctorsFullName.ToLower().Contains(search) || d.DoctorsJobTitle.ToLower().Contains(search)).ToList();
+        private void DoctorsCB_KeyUp(object sender, System.Windows.Input.KeyEventArgs e)
+        {
+            if (e.Key == System.Windows.Input.Key.Enter || e.Key == System.Windows.Input.Key.Down || e.Key == System.Windows.Input.Key.Up)
+                return;
+
+            string search = DoctorsCB.Text;
+
+            DoctorsCB.SelectedItem = null;
+            DoctorsCB.SelectedValue = null;
+
+            var filteredDoctors = allDoctors.Where(d => d.DoctorsFullName.ToLower().Contains(search.ToLower().Trim()) || d.DoctorsJobTitle.ToLower().Contains(search.ToLower().Trim())).ToList();
 
             DoctorsCB.ItemsSource = filteredDoctors;
+
+            DoctorsCB.Text = search;
+
+            DoctorsCB.IsDropDownOpen = true;
         }
+
     }
 }
