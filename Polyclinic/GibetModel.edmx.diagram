@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="1bfd440946d34f8f8c7c3911abce81a6" Name="Diagram1" ZoomLevel="61">
+      <Diagram DiagramId="1bfd440946d34f8f8c7c3911abce81a6" Name="Diagram1" ZoomLevel="54">
         <EntityTypeShape EntityType="PolyclinicModel.Addresses" Width="1.5" PointX="0.75" PointY="6.625" IsExpanded="true" />
         <EntityTypeShape EntityType="PolyclinicModel.Appointments" Width="1.5" PointX="5.25" PointY="4.5" IsExpanded="true" />
         <EntityTypeShape EntityType="PolyclinicModel.Departments" Width="1.5" PointX="5.25" PointY="7.875" IsExpanded="true" />

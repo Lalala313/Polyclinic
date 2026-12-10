@@ -19,6 +19,18 @@ namespace Polyclinic
         {
             this.Appointments = new HashSet<Appointments>();
         }
+    
+        public int PatientsID { get; set; }
+        public string PatientsLastName { get; set; }
+        public string PatientsFirstName { get; set; }
+        public string PatientsPatronymic { get; set; }
+        public int PatientsAddressID { get; set; }
+        public System.DateTime PatientsBirthDate { get; set; }
+        public string PatientsGender { get; set; }
+        public string PatientsPassport { get; set; }
+        public string PatientsSNILS { get; set; }
+        public string PatientsMedicalInsurance { get; set; }
+        public string PatientsPhotoPath { get; set; }
         public string PatientsFullName
         {
             get
@@ -62,18 +74,6 @@ namespace Polyclinic
         }
 
 
-        public int PatientsID { get; set; }
-        public string PatientsLastName { get; set; }
-        public string PatientsFirstName { get; set; }
-        public string PatientsPatronymic { get; set; }
-        public int PatientsAddressID { get; set; }
-        public System.DateTime PatientsBirthDate { get; set; }
-        public string PatientsGender { get; set; }
-        public string PatientsPassport { get; set; }
-        public string PatientsSNILS { get; set; }
-        public string PatientsMedicalInsurance { get; set; }
-        public string PatientsPhotoPath { get; set; }
-    
         public virtual Addresses Addresses { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Appointments> Appointments { get; set; }

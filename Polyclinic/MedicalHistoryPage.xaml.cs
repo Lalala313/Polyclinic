@@ -59,8 +59,14 @@ namespace Polyclinic
 
         private void EditHistoryBtn_Click(object sender, RoutedEventArgs e)
         {
+            if (currentHistory != null && currentAppointment.AppointmentsDateTime.Date != System.DateTime.Today)
+            {
+                MessageBox.Show("Редактировать можно только записи за сегодня");
+                return;
+            }
+
             Manager.MainFrame.Navigate(new AddEditMedicalHistoryPage(currentAppointment, currentHistory));
         }
 
     }
-}
+}

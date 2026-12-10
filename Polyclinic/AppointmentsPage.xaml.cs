@@ -74,10 +74,15 @@ namespace Polyclinic
         {
             var appointment = (sender as Button).Tag as Appointments;
 
-            if (appointment != null)
+            if (appointment == null) return;
+
+            if (appointment.AppointmentsDateTime.Date < DateTime.Today)
             {
-                Manager.MainFrame.Navigate(new AddEditAppointmentPage(appointment));
+                MessageBox.Show("Редактировать можно только записи на сегодня и будущие даты");
+                return;
             }
+
+            Manager.MainFrame.Navigate(new AddEditAppointmentPage(appointment));
         }
         private void MedicalHistoryBtn_Click(object sender, RoutedEventArgs e)
         {

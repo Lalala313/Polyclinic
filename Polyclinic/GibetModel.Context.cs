@@ -15,15 +15,13 @@ namespace Polyclinic
     
     public partial class PolyclinicEntities : DbContext
     {
-        private static PolyclinicEntities _context;
+        public static PolyclinicEntities _context;
         public static PolyclinicEntities GetContext()
         {
-            if(_context == null)
-            {
-                _context = new PolyclinicEntities();
-            }
+            if (_context == null) _context = new PolyclinicEntities();
             return _context;
         }
+
         public PolyclinicEntities()
             : base("name=PolyclinicEntities")
         {

@@ -20,14 +20,7 @@ namespace Polyclinic
             this.Appointments = new HashSet<Appointments>();
             this.Departments = new HashSet<Departments>();
         }
-
-        public string DoctorsFullName
-        {
-            get
-            {
-                return $"{DoctorsLastName} {DoctorsFirstName} {DoctorsPatronymic}";
-            }
-        }
+    
         public int DoctorsID { get; set; }
         public string DoctorsLastName { get; set; }
         public string DoctorsFirstName { get; set; }
@@ -38,7 +31,14 @@ namespace Polyclinic
         public string DoctorsScientificTitle { get; set; }
         public int DoctorsAddressID { get; set; }
         public int DoctorsDepartmentID { get; set; }
-    
+        public string DoctorsFullName
+        {
+            get
+            {
+                return $"{DoctorsLastName} {DoctorsFirstName} {DoctorsPatronymic}";
+            }
+        }
+
         public virtual Addresses Addresses { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Appointments> Appointments { get; set; }

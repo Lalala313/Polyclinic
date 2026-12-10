@@ -30,6 +30,7 @@ namespace Polyclinic
             {
                 TBTitle.Text = "Добавление записи на приём";
                 StatusCB.SelectedIndex = 0;
+                DPAppointmentDate.DisplayDateStart = DateTime.Today;
                 DPAppointmentDate.SelectedDate = DateTime.Today;
 
                 if (patient != null)
@@ -87,7 +88,7 @@ namespace Polyclinic
             {
                 string time1 = $"{hour:00}:00";
 
-                bool busy1 = busyTimes.Any(a => a.ToString("HH:mm") == time1);
+                bool busy1 = busyTimes.Any(a => a.ToString("HH:mm") == time1) || IsPastTime(selectedDate, time1);
 
                 if (!busy1)
                 {
@@ -98,7 +99,7 @@ namespace Polyclinic
                 {
                     string time2 = $"{hour:00}:30";
 
-                    bool busy2 = busyTimes.Any(a => a.ToString("HH:mm") == time2);
+                    bool busy2 = busyTimes.Any(a => a.ToString("HH:mm") == time2) || IsPastTime(selectedDate, time2);
 
                     if (!busy2)
                     {
@@ -108,6 +109,17 @@ namespace Polyclinic
             }
 
             TimeCB.SelectedIndex = -1;
+        }
+
+        // Время уже прошло (кроме времени самой редактируемой записи)
+        private bool IsPastTime(DateTime date, string time)
+        {
+            DateTime slot = date + TimeSpan.Parse(time);
+
+            if (isEdit && slot == currentAppointment.AppointmentsDateTime)
+                return false;
+
+            return slot < DateTime.Now;
         }
 
         private void LoadAppointmentInfo()
@@ -162,6 +174,12 @@ namespace Polyclinic
             TimeSpan appointmentTime = TimeSpan.Parse(TimeCB.SelectedItem.ToString());
 
             DateTime appointmentDateTime = DPAppointmentDate.SelectedDate.Value.Date + appointmentTime;
+
+            if (appointmentDateTime < DateTime.Now && (!isEdit || appointmentDateTime != currentAppointment.AppointmentsDateTime))
+            {
+                MessageBox.Show("Нельзя записаться на прошедшие дату или время.");
+                return;
+            }
 
             string status = StatusCB.SelectedItem.ToString();
 
@@ -222,6 +240,11 @@ namespace Polyclinic
 
 
         private void DPAppointmentDate_SelectedDateChanged(object sender, SelectionChangedEventArgs e)
+        {
+            UpdateAvailableTimes();
+        }
+
+        private void DoctorsCB_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             UpdateAvailableTimes();
         }
