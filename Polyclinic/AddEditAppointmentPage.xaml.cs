@@ -54,16 +54,11 @@ namespace Polyclinic
             StatusCB.Items.Add("Запланирован");
             StatusCB.Items.Add("Состоялся");
             StatusCB.Items.Add("Отменён");
-
-            
+   
         }
         private void UpdateAvailableTimes()
         {
-            if (DoctorsCB.SelectedItem == null ||
-                DPAppointmentDate.SelectedDate == null)
-            {
-                return;
-            }
+            if (DoctorsCB.SelectedItem == null || DPAppointmentDate.SelectedDate == null) return; return;
 
             int doctorId = (int)DoctorsCB.SelectedValue;
 
@@ -75,12 +70,7 @@ namespace Polyclinic
 
             int currentId = isEdit ? currentAppointment.AppointmentsID : 0;
 
-            var busyTimes = context.Appointments
-                .Where(a => a.AppointmentsDoctorID == doctorId &&
-                            a.AppointmentsDateTime >= selectedDate &&
-                            a.AppointmentsDateTime < nextDate &&
-                            a.AppointmentsStatus != "Отменён" &&
-                            a.AppointmentsID != currentId).Select(a => a.AppointmentsDateTime).ToList();
+            var busyTimes = context.Appointments.Where(a => a.AppointmentsDoctorID == doctorId && a.AppointmentsDateTime >= selectedDate && a.AppointmentsDateTime < nextDate &&  a.AppointmentsStatus != "Отменён" &&   a.AppointmentsID != currentId).Select(a => a.AppointmentsDateTime).ToList();
 
             TimeCB.Items.Clear();
 
@@ -90,10 +80,7 @@ namespace Polyclinic
 
                 bool busy1 = busyTimes.Any(a => a.ToString("HH:mm") == time1) || IsPastTime(selectedDate, time1);
 
-                if (!busy1)
-                {
-                    TimeCB.Items.Add(time1);
-                }
+                if (!busy1) TimeCB.Items.Add(time1);
 
                 if (hour != 18)
                 {
@@ -101,10 +88,8 @@ namespace Polyclinic
 
                     bool busy2 = busyTimes.Any(a => a.ToString("HH:mm") == time2) || IsPastTime(selectedDate, time2);
 
-                    if (!busy2)
-                    {
-                        TimeCB.Items.Add(time2);
-                    }
+                    if (!busy2) TimeCB.Items.Add(time2);
+
                 }
             }
 
@@ -116,9 +101,7 @@ namespace Polyclinic
         {
             DateTime slot = date + TimeSpan.Parse(time);
 
-            if (isEdit && slot == currentAppointment.AppointmentsDateTime)
-                return false;
-
+            if (isEdit && slot == currentAppointment.AppointmentsDateTime) return false;
             return slot < DateTime.Now;
         }
 
@@ -185,7 +168,7 @@ namespace Polyclinic
 
             var context = PolyclinicEntities.GetContext();
 
-            // Проверка, свободно ли время у врача
+            //свободно ли время у врача
             int currentId = isEdit ? currentAppointment.AppointmentsID : 0;
 
             bool doctorBusy = context.Appointments.Any(a => a.AppointmentsDoctorID == doctorId && a.AppointmentsDateTime == appointmentDateTime && a.AppointmentsStatus != "Отменён" && a.AppointmentsID != currentId);
@@ -198,7 +181,6 @@ namespace Polyclinic
 
             if (isEdit)
             {
-                // Получаем запись из базы данных
                 var appointmentInDb = context.Appointments.FirstOrDefault(a => a.AppointmentsID == currentAppointment.AppointmentsID);
 
                 if (appointmentInDb == null)

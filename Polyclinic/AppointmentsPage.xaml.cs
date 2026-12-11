@@ -25,7 +25,6 @@ namespace Polyclinic
             LoadAppointments();
         }
 
-        // Загрузка записей
         private void LoadAppointments()
         {
             var context = PolyclinicEntities.GetContext();
@@ -35,11 +34,9 @@ namespace Polyclinic
             UpdateAppointments();
         }
 
-        // Поиск и фильтрация
         private void UpdateAppointments()
         {
-            if (allAppointments == null)
-                return;
+            if (allAppointments == null) return;
 
             string search = TBSearch.Text.ToLower();
 

@@ -64,8 +64,7 @@ namespace Polyclinic
 
                 // Поиск по диагнозу
                 p.Appointments.Any(a =>
-                a.MedicalHistory.Any(h =>h.Diagnoses != null && h.Diagnoses.DiagnosesName.ToLower().Contains(searchText))
-                ) ||
+                a.MedicalHistory.Any(h =>h.Diagnoses != null && h.Diagnoses.DiagnosesName.ToLower().Contains(searchText))) ||
 
                 // Поиск по ФИО врача
                 p.Appointments.Any(a =>
@@ -105,10 +104,8 @@ namespace Polyclinic
 
             int totalPages = (int)Math.Ceiling(fillteredPatients.Count / (decimal)pageSize);
 
-            if (totalPages == 0)
-                totalPages = 1;
+            if (totalPages == 0) totalPages = 1;
 
-            // Если после фильтрации страниц стало меньше
             if (currentPage >= totalPages) currentPage = totalPages - 1;
 
             if (currentPage < 0) currentPage = 0;
@@ -119,8 +116,7 @@ namespace Polyclinic
 
             PageLB.Items.Clear();
 
-            for (int i = 1; i <= totalPages; i++)
-                PageLB.Items.Add(i);
+            for (int i = 1; i <= totalPages; i++) PageLB.Items.Add(i);
 
             PageLB.SelectedIndex = currentPage;
         }

@@ -31,11 +31,9 @@ namespace Polyclinic
         {
             bool isStartPage = MainFrame.Content is AuthPage || MainFrame.Content is ClientPage;
 
-            // Кнопка нужна на всех страницах, кроме авторизации и самой страницы пациентов
             BtnBack.Visibility = isStartPage ? Visibility.Collapsed : Visibility.Visible;
 
-            // Чистим историю переходов, чтобы она не копилась
-            if (isStartPage)
+            if (isStartPage) // чистка истории переходов
             {
                 while (MainFrame.CanGoBack) MainFrame.RemoveBackEntry();
             }

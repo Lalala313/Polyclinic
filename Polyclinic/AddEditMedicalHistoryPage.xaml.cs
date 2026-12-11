@@ -11,9 +11,7 @@ namespace Polyclinic
         private MedicalHistory currentHistory;
         private bool isEdit;
 
-        public AddEditMedicalHistoryPage(
-            Appointments appointment,
-            MedicalHistory history = null)
+        public AddEditMedicalHistoryPage(Appointments appointment, MedicalHistory history = null)
         {
             InitializeComponent();
 
@@ -74,7 +72,7 @@ namespace Polyclinic
 
             var context = PolyclinicEntities.GetContext();
 
-            // Проверяем, что приём состоялся
+            // проерка что приём состоялся
             var appointmentInDb = context.Appointments.FirstOrDefault(a =>a.AppointmentsID == currentAppointment.AppointmentsID);
 
             if (appointmentInDb == null ||appointmentInDb.AppointmentsStatus != "Состоялся")
@@ -103,7 +101,7 @@ namespace Polyclinic
             }
             else
             {
-                // Не допускаем повторное создание истории для этого приёма
+                // нельзя повторное создание истории для этого приёма
                 bool historyExists = context.MedicalHistory.Any(h => h.MedicalHistoryAppointmentID == currentAppointment.AppointmentsID);
 
                 if (historyExists)

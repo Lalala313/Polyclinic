@@ -18,9 +18,7 @@
                 <StackPanel>
 
                     <TextBlock Text="Пациент" FontSize="16" Margin="0,0,0,7"/>
-
                     <ComboBox x:Name="PatientsCB" Height="38"  DisplayMemberPath="PatientsFullName" SelectedValuePath="PatientsID" Margin="0,0,0,18"/>
-
                     <TextBlock Text="Врач" FontSize="16" Margin="0,0,0,7"/>
 
                     <ComboBox x:Name="DoctorsCB" Height="38" IsEditable="True" TextSearch.TextPath="DoctorsFullName" IsTextSearchEnabled="False" StaysOpenOnEdit="True" SelectedValuePath="DoctorsID" Margin="0,0,0,5" PreviewTextInput="DoctorsCB_PreviewTextInput" KeyUp="DoctorsCB_KeyUp" SelectionChanged="DoctorsCB_SelectionChanged">
@@ -32,24 +30,16 @@
                                 </StackPanel>
                             </DataTemplate>
                         </ComboBox.ItemTemplate>
-
                     </ComboBox>
 
                     <TextBlock Text="Дата приёма" FontSize="16" Margin="0,13,0,7"/>
-
                     <DatePicker x:Name="DPAppointmentDate" Height="38" Margin="0,0,0,18" SelectedDateChanged="DPAppointmentDate_SelectedDateChanged"/>
-
                     <TextBlock Text="Время приёма" FontSize="16" Margin="0,0,0,7"/>
-
                     <ComboBox x:Name="TimeCB" Height="38" Margin="0,0,0,18" />
-
                     <TextBlock Text="Статус записи" FontSize="16" Margin="0,0,0,7"/>
-
                     <ComboBox x:Name="StatusCB" Height="38" Margin="0,0,0,25"/>
-
                     <Button Content="Сохранить" Height="42" FontSize="16" Background="#D2B4D8" Click="SaveBtn_Click"/>
-
-
+                    
                 </StackPanel>
             </Border>
         </ScrollViewer>

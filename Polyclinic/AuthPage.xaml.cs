@@ -17,7 +17,6 @@ namespace Polyclinic
             string login = TBLogin.Text.Trim();
             string password = PBPassword.Password;
 
-            // Проверяем, заполнены ли поля
             if (string.IsNullOrWhiteSpace(login) ||
                 string.IsNullOrWhiteSpace(password))
             {
@@ -25,20 +24,14 @@ namespace Polyclinic
                 return;
             }
 
-            // Ищем пользователя в базе данных
             var user = PolyclinicEntities.GetContext().Users.FirstOrDefault(u => u.UsersLogin == login && u.UsersPassword == password);
 
-            // Если пользователь не найден
             if (user == null)
             {
                 MessageBox.Show("Неверный логин или пароль!","Ошибка авторизации",MessageBoxButton.OK,MessageBoxImage.Error);
                 return;
             }
 
-            //// Сохраняем информацию о вошедшем пользователе
-            //Manager.CurrentUser = user;
-
-            // Открываем страницу пациентов
             Manager.MainFrame.Navigate(new ClientPage());
         }
     }
